@@ -22,14 +22,14 @@ void main() {
     });
 
     test('identify records userId', () {
-      spy.identify('user-123', {'plan': 'pro'});
+      spy.identify('user-123', {'plan': const AnalyticsValue.string('pro')});
       expect(spy.identifiedUsers, hasLength(1));
       expect(spy.identifiedUsers.first.userId, 'user-123');
     });
 
     test('identify records traits', () {
-      spy.identify('user-123', {'plan': 'pro'});
-      expect(spy.identifiedUsers.first.traits, {'plan': 'pro'});
+      spy.identify('user-123', {'plan': const AnalyticsValue.string('pro')});
+      expect(spy.identifiedUsers.first.traits, {'plan': const AnalyticsValue.string('pro')});
     });
 
     test('reset increments resetCallCount', () {

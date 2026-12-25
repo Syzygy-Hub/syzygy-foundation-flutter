@@ -5,6 +5,8 @@ import 'syzygy_error_severity.dart';
 /// Dart convention so SyzygyError subtypes are catchable as both
 /// `SyzygyError` and `Exception`.
 abstract class SyzygyError implements Exception {
+  const SyzygyError();
+
   SyzygyErrorCode get code;
   String get message;
   SyzygyErrorSeverity get severity;

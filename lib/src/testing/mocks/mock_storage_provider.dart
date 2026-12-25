@@ -1,28 +1,34 @@
 import '../../contracts/storage/storage_key.dart';
 import '../../contracts/storage/storage_provider.dart';
 
-/// Test double for [StorageProvider]. In-memory key-value store.
+/// Test double for [StorageProvider]. Keeps the encoded strings in memory, so
+/// key codecs are exercised.
 class MockStorageProvider implements StorageProvider {
-  final Map<String, Object?> _storage = {};
+  final Map<String, String> _storage = {};
 
-  Map<String, Object?> get storage => Map.unmodifiable(_storage);
+  /// Encoded values by key identifier.
+  Map<String, String> get storage => Map.unmodifiable(_storage);
+
+  /// Writes an encoded value directly, for example to simulate corrupt data.
+  void setEncoded(String identifier, String encoded) =>
+      _storage[identifier] = encoded;
 
   @override
-  T? get<T>(StorageKey<T> key) {
-    final value = _storage[key.identifier];
-    return value as T? ?? key.defaultValue;
+  Future<T?> get<T>(StorageKey<T> key) async {
+    final encoded = _storage[key.identifier];
+    return encoded == null ? key.defaultValue : key.decode(encoded);
   }
 
   @override
-  void set<T>(T value, StorageKey<T> key) {
-    _storage[key.identifier] = value;
+  Future<void> set<T>(T value, StorageKey<T> key) async {
+    _storage[key.identifier] = key.encode(value);
   }
 
   @override
-  void remove<T>(StorageKey<T> key) {
+  Future<void> remove<T>(StorageKey<T> key) async {
     _storage.remove(key.identifier);
   }
 
   @override
-  void clear() => _storage.clear();
+  Future<void> clear() async => _storage.clear();
 }

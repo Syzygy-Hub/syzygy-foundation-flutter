@@ -14,6 +14,7 @@ export 'src/testing/mocks/mock_connectivity_provider.dart';
 export 'src/testing/mocks/mock_auth_provider.dart';
 export 'src/testing/mocks/mock_storage_provider.dart';
 export 'src/testing/mocks/mock_network_client.dart';
+export 'src/testing/mocks/mock_websocket_provider.dart';
 
 // Spies
 export 'src/testing/spies/spy_analytics_provider.dart';

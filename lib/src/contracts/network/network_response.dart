@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import '../../internal/deep_equality.dart';
 
 /// Represents an incoming HTTP response.
 class NetworkResponse {
@@ -20,8 +21,10 @@ class NetworkResponse {
   bool operator ==(Object other) =>
       other is NetworkResponse &&
       statusCode == other.statusCode &&
-      headers == other.headers;
+      deepEquals(data, other.data) &&
+      deepEquals(headers, other.headers);
 
   @override
-  int get hashCode => Object.hash(statusCode, headers);
+  int get hashCode =>
+      Object.hash(statusCode, deepHash(data), deepHash(headers));
 }

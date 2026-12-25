@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:test/test.dart';
 import 'package:syzygy_foundation_flutter/syzygy_foundation_flutter.dart';
 
@@ -20,12 +22,14 @@ void main() {
       expect(a.compareTo(b), isNegative);
     });
 
-    test('current is 2.0.0', () {
-      expect(SyzygyVersion.current, const SyzygyVersion(2, 0, 0));
-    });
+    test('version.matches-manifest', () {
+      String versionIn(String path) =>
+          RegExp(r'^version:\s*(\S+)', multiLine: true)
+              .firstMatch(File(path).readAsStringSync())!
+              .group(1)!;
 
-    test('current version string matches release', () {
-      expect(SyzygyVersion.current.toString(), '2.0.0');
+      expect(SyzygyVersion.current.toString(), versionIn('syzygy.yml'));
+      expect(SyzygyVersion.current.toString(), versionIn('pubspec.yaml'));
     });
   });
 }

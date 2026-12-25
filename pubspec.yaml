@@ -1,7 +1,8 @@
 name: syzygy_foundation_flutter
 description: Foundational contracts, primitives, and shared types for the Syzygy Flutter ecosystem
-version: 3.0.0
+version: 3.5.0
 homepage: https://github.com/Syzygy-Hub/syzygy-foundation-flutter
+repository: https://github.com/Syzygy-Hub/syzygy-foundation-flutter
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

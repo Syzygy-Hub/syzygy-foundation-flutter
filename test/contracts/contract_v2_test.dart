@@ -44,44 +44,44 @@ void main() {
   });
 
   group('SyzygyFoundationError v2.0.0', () {
-    test('NetworkError is a SyzygyFoundationError', () {
-      const e = NetworkError();
+    test('FoundationNetworkError is a SyzygyFoundationError', () {
+      const e = FoundationNetworkError();
       expect(e, isA<SyzygyFoundationError>());
     });
 
-    test('AuthenticationError is a SyzygyFoundationError', () {
-      const e = AuthenticationError();
+    test('FoundationAuthError is a SyzygyFoundationError', () {
+      const e = FoundationAuthError();
       expect(e, isA<SyzygyFoundationError>());
     });
 
-    test('NotFoundError is a SyzygyFoundationError', () {
-      const e = NotFoundError();
+    test('FoundationNotFoundError is a SyzygyFoundationError', () {
+      const e = FoundationNotFoundError();
       expect(e, isA<SyzygyFoundationError>());
     });
 
-    test('TimeoutError is a SyzygyFoundationError', () {
-      const e = TimeoutError();
+    test('FoundationTimeoutError is a SyzygyFoundationError', () {
+      const e = FoundationTimeoutError();
       expect(e, isA<SyzygyFoundationError>());
     });
 
-    test('CancelledError is a SyzygyFoundationError', () {
-      const e = CancelledError();
+    test('FoundationCancelledError is a SyzygyFoundationError', () {
+      const e = FoundationCancelledError();
       expect(e, isA<SyzygyFoundationError>());
     });
 
-    test('UnknownError is a SyzygyFoundationError', () {
-      const e = UnknownError();
+    test('FoundationUnknownError is a SyzygyFoundationError', () {
+      const e = FoundationUnknownError();
       expect(e, isA<SyzygyFoundationError>());
     });
 
-    test('NetworkError carries optional underlying', () {
+    test('FoundationNetworkError carries optional underlying', () {
       final cause = Exception('connection refused');
-      final e = NetworkError(underlying: cause);
+      final e = FoundationNetworkError(underlying: cause);
       expect(e.underlying, same(cause));
     });
 
     test('SyzygyFoundationError implements Exception', () {
-      const e = TimeoutError();
+      const e = FoundationTimeoutError();
       expect(e, isA<Exception>());
     });
   });
