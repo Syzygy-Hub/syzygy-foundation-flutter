@@ -1,10 +1,9 @@
 import 'analytics_event.dart';
+import 'analytics_value.dart';
 
 /// Abstract analytics contract.
 abstract class AnalyticsProvider {
   void track(AnalyticsEvent event);
-
-  /// [traits] uses `Map<String, Object?>` for flexibility.
-  void identify(String userId, Map<String, Object?> traits);
+  void identify(String userId, Map<String, AnalyticsValue> traits);
   void reset();
 }

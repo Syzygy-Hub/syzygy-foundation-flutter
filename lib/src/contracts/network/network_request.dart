@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import '../../internal/deep_equality.dart';
 import 'network_method.dart';
 
 /// Represents an outgoing HTTP request.
@@ -7,7 +8,7 @@ class NetworkRequest {
   final NetworkMethod method;
   final Map<String, String> headers;
 
-  /// Raw request body bytes. Excluded from equality for simplicity.
+  /// Raw request body bytes. Compared byte by byte in equality.
   final Uint8List? body;
   final double timeoutSeconds;
 
@@ -24,9 +25,11 @@ class NetworkRequest {
       other is NetworkRequest &&
       url == other.url &&
       method == other.method &&
-      headers == other.headers &&
+      deepEquals(headers, other.headers) &&
+      deepEquals(body, other.body) &&
       timeoutSeconds == other.timeoutSeconds;
 
   @override
-  int get hashCode => Object.hash(url, method, headers, timeoutSeconds);
+  int get hashCode => Object.hash(
+      url, method, deepHash(headers), deepHash(body), timeoutSeconds);
 }

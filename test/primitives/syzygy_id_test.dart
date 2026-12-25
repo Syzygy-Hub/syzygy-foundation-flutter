@@ -3,10 +3,15 @@ import 'package:syzygy_foundation_flutter/syzygy_foundation_flutter.dart';
 
 void main() {
   group('SyzygyID', () {
-    test('generate() produces unique IDs', () {
+    test('id.generate-unique-and-non-empty', () {
       final a = SyzygyID.generate<String>();
       final b = SyzygyID.generate<String>();
       expect(a, isNot(equals(b)));
+      expect(
+        a.rawValue,
+        matches(r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-'
+            r'[89ab][0-9a-f]{3}-[0-9a-f]{12}$'),
+      );
     });
 
     test('rawValue round-trip', () {

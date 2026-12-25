@@ -6,7 +6,7 @@ class SyzygyID<T> implements Comparable<SyzygyID<T>> {
 
   const SyzygyID(this.rawValue);
 
-  static final _random = Random();
+  static final _random = Random.secure();
 
   /// Generates a new random UUID-based SyzygyID.
   static SyzygyID<T> generate<T>() {

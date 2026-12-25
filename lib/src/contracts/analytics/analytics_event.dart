@@ -1,15 +1,13 @@
+import '../../internal/deep_equality.dart';
 import '../../primitives/time/syzygy_timestamp.dart';
+import 'analytics_value.dart';
 
 /// A named analytics event with typed properties.
 ///
-/// [properties] uses `Map<String, Object?>` for flexibility — values should
-/// be primitives (String, num, bool, or null). Avoid deeply nested objects.
+/// Equality compares [name], [timestamp] and [properties] (deeply).
 class AnalyticsEvent {
   final String name;
-
-  /// `Map<String, Object?>` for flexibility. Values should be primitives
-  /// (String, num, bool, or null).
-  final Map<String, Object?> properties;
+  final Map<String, AnalyticsValue> properties;
   final SyzygyTimestamp timestamp;
 
   AnalyticsEvent({
@@ -22,8 +20,9 @@ class AnalyticsEvent {
   bool operator ==(Object other) =>
       other is AnalyticsEvent &&
       name == other.name &&
-      timestamp == other.timestamp;
+      timestamp == other.timestamp &&
+      deepEquals(properties, other.properties);
 
   @override
-  int get hashCode => Object.hash(name, timestamp);
+  int get hashCode => Object.hash(name, timestamp, deepHash(properties));
 }

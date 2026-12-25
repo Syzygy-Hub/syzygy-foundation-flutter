@@ -1,11 +1,13 @@
+import '../../internal/deep_equality.dart';
+
 /// A single page of results from a paginated query.
-class Page<T> {
+class SyzygyPage<T> {
   final List<T> items;
   final int totalCount;
   final int pageNumber;
   final int pageSize;
 
-  const Page({
+  const SyzygyPage({
     required this.items,
     required this.totalCount,
     required this.pageNumber,
@@ -19,12 +21,13 @@ class Page<T> {
 
   @override
   bool operator ==(Object other) =>
-      other is Page<T> &&
-      items == other.items &&
+      other is SyzygyPage<T> &&
+      deepEquals(items, other.items) &&
       totalCount == other.totalCount &&
       pageNumber == other.pageNumber &&
       pageSize == other.pageSize;
 
   @override
-  int get hashCode => Object.hash(items, totalCount, pageNumber, pageSize);
+  int get hashCode => Object.hash(
+      deepHash(items), totalCount, pageNumber, pageSize);
 }

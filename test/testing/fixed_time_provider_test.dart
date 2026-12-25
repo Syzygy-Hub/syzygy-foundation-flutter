@@ -27,4 +27,12 @@ void main() {
       expect(provider.now().millisecondsSinceEpoch, 0);
     });
   });
+
+  test('SystemTimeProvider follows the system clock', () {
+    const provider = SystemTimeProvider();
+    final before = DateTime.now().millisecondsSinceEpoch;
+    final now = provider.now();
+    expect(now.millisecondsSinceEpoch, greaterThanOrEqualTo(before));
+    expect(provider.since(now).inMilliseconds, greaterThanOrEqualTo(0));
+  });
 }
