@@ -1,4 +1,4 @@
-[![Flutter](https://img.shields.io/badge/Flutter-Dart-7F77DD?style=flat)](https://flutter.dev/) [![Dart](https://img.shields.io/badge/Dart-3.0-1D9E75?logo=dart&logoColor=white&style=flat)](https://dart.dev) [![CI](https://img.shields.io/github/actions/workflow/status/Syzygy-Hub/syzygy-foundation-flutter/ci.yml?label=ci&style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-flutter/actions/workflows/ci.yml) [![Version](https://img.shields.io/badge/version-3.5.0-D85A30?style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-flutter/releases) [![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
+[![Flutter](https://img.shields.io/badge/Flutter-Dart-7F77DD?style=flat)](https://flutter.dev/) [![Dart](https://img.shields.io/badge/Dart-3.0-1D9E75?logo=dart&logoColor=white&style=flat)](https://dart.dev) [![CI](https://img.shields.io/github/actions/workflow/status/Syzygy-Hub/syzygy-foundation-flutter/ci.yml?label=ci&style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-flutter/actions/workflows/ci.yml) [![Version](https://img.shields.io/badge/version-3.5.7-D85A30?style=flat)](https://github.com/Syzygy-Hub/syzygy-foundation-flutter/releases) [![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syzygy-Hub/.github/main/brand/assets/banners/syzygy-banner-dark-1200.png">
@@ -57,7 +57,7 @@ For the full release standard see the [Syzygy-Hub/.github release standard](http
 
 ```yaml
 dependencies:
-  syzygy_foundation_flutter: ^3.5.0
+  syzygy_foundation_flutter: ^3.5.7
 ```
 
 ```dart
@@ -89,6 +89,8 @@ For the full ecosystem architecture see [syzygy-ecosystem.md](https://github.com
 - `SyzygyPage<T>` / `PaginationRequest` — paginated data structures
 - `SyzygyTimestamp` / `SyzygyDuration` / `TimeProvider` / `SystemTimeProvider` — cross-platform time primitives
 - `ValidationResult` / `ValidationRule` — validation contract and result type
+- `LoadState<T>` — loading, loaded, empty or failed; a refresh or failure keeps the last value
+- `appendPage` — joins the next `SyzygyPage` onto a `LoadState`, ignoring repeated or out-of-order pages
 
 ### Contracts
 
@@ -225,6 +227,9 @@ Future<void> chat(
 #### `LoggerProtocol` / `LogLevel` / `LogEntry`
 Structured logging contract.
 
+#### `DateFormatting` / `SyzygyDateStyle`
+Formats a `SyzygyTimestamp` as `short`, `medium`, `time` or `relative`. Contract only.
+
 ### Shared Types
 
 - `SyzygyEnvironment` — debug / staging / production
@@ -239,6 +244,7 @@ Structured logging contract.
 - `SyzygyErrorCode` — typed, extensible error codes
 - `SyzygyErrorSeverity` — error severity levels
 - `SyzygyStorageError` — storage conversion and platform failures
+- `isRetryable` — on `SyzygyErrorCode` and `SyzygyError`; true for `timeout`, `server_error` and `network_unavailable`
 
 #### `SyzygyFoundationError`
 
