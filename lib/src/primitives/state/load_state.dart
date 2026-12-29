@@ -5,7 +5,8 @@ import '../../internal/deep_equality.dart';
 ///
 /// One of [LoadStateLoading], [LoadStateLoaded], [LoadStateEmpty] or
 /// [LoadStateFailed]. A refresh keeps the last value: see [startLoading] and
-/// [fail]. Equality compares values deeply.
+/// [fail]. Equality compares values deeply; two
+/// errors are equal when their `code` and `message` are equal.
 sealed class LoadState<T> {
   const LoadState._();
 
@@ -115,11 +116,17 @@ final class LoadStateFailed<T> extends LoadState<T> {
   @override
   bool operator ==(Object other) =>
       other is LoadStateFailed<T> &&
-      error == other.error &&
+      error.code == other.error.code &&
+      error.message == other.error.message &&
       deepEquals(previous, other.previous);
 
   @override
-  int get hashCode => Object.hash(LoadStateFailed, error, deepHash(previous));
+  int get hashCode => Object.hash(
+        LoadStateFailed,
+        error.code,
+        error.message,
+        deepHash(previous),
+      );
 
   @override
   String toString() => 'LoadState.failed($error, previous: $previous)';

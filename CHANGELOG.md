@@ -8,13 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
-## [3.5.7] - 2026-12-28
+## [3.5.7] - 2026-12-29
 
 ### Added
 - `LoadState<T>` (`LoadStateLoading`, `LoadStateLoaded`, `LoadStateEmpty`, `LoadStateFailed`)
 - `appendPage` to join paged results onto a `LoadState<SyzygyPage<T>>`
 - `isRetryable` on `SyzygyErrorCode` and `SyzygyError`, as extensions
 - `DateFormatting` contract with `SyzygyDateStyle`; no implementation is shipped
+
+### Fixed
+- Two failed `LoadState`s are equal when the error `code` and `message` and the previous values are equal; before, the error was compared by identity
+- `isRetryable` is also true for `server_error_500` to `server_error_599`
 
 ## [3.5.0] - 2026-12-25
 

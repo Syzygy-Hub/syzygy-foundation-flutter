@@ -73,6 +73,18 @@ void main() {
         const LoadState<String>.empty());
   });
 
+  test('failed states are equal by error code, message and previous', () {
+    LoadState<List<int>> failed(SyzygyError e, List<int> previous) =>
+        LoadState.failed(e, previous: previous);
+    final a = failed(FoundationTimeoutError(message: 'slow'), [1]);
+    final b = failed(FoundationTimeoutError(message: 'slow'), [1]);
+    expect(a, b);
+    expect(a.hashCode, b.hashCode);
+    expect(a, isNot(failed(FoundationTimeoutError(message: 'other'), [1])));
+    expect(a, isNot(failed(FoundationNetworkError(message: 'slow'), [1])));
+    expect(a, isNot(failed(FoundationTimeoutError(message: 'slow'), [2])));
+  });
+
   test('equality compares values deeply', () {
     expect(LoadState.loaded([1, 2]), LoadState.loaded([1, 2]));
     expect(

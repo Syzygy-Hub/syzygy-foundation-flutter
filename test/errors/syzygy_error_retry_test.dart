@@ -26,6 +26,22 @@ void main() {
     expect(const SyzygyErrorCode('server_error').isRetryable, isTrue);
   });
 
+  test('server_error_500 to server_error_599 are retryable', () {
+    for (var status = 500; status <= 599; status++) {
+      expect(SyzygyErrorCode('server_error_$status').isRetryable, isTrue);
+    }
+    for (final other in [
+      'server_error_499',
+      'server_error_600',
+      'server_error_50',
+      'server_error_5000',
+      'server_error_',
+      'xserver_error_500',
+    ]) {
+      expect(SyzygyErrorCode(other).isRetryable, isFalse, reason: other);
+    }
+  });
+
   test('an error follows its code', () {
     const SyzygyError timeout = FoundationTimeoutError();
     const SyzygyError auth = FoundationAuthError();
