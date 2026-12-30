@@ -10,6 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [3.5.7] - 2026-12-29
 
+### Changed
+- Minimum Dart raised to 3.9.
+
 ### Added
 - `LoadState<T>` (`LoadStateLoading`, `LoadStateLoaded`, `LoadStateEmpty`, `LoadStateFailed`)
 - `appendPage` to join paged results onto a `LoadState<SyzygyPage<T>>`

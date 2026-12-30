@@ -39,7 +39,7 @@ Foundation defines the shared contracts that all peer layers consume. These cont
 ## Requirements
 
 - Flutter 3.10+
-- Dart 3.0+
+- Dart 3.9+
 
 ## Installation
 
