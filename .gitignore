@@ -140,3 +140,6 @@ node_modules/
 *.swo
 *~
 .swiftpm/
+
+# Local layer switches
+**/pubspec_overrides.yaml

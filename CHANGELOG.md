@@ -8,6 +8,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [3.5.7] - 2026-12-31
+
+### Changed
+- Minimum Dart raised to 3.9.
+
+### Added
+- `LoadState<T>` (`LoadStateLoading`, `LoadStateLoaded`, `LoadStateEmpty`, `LoadStateFailed`)
+- `appendPage` to join paged results onto a `LoadState<SyzygyPage<T>>`
+- `isRetryable` on `SyzygyErrorCode` and `SyzygyError`, as extensions
+- `DateFormatting` contract with `SyzygyDateStyle`; no implementation is shipped
+
+### Fixed
+- Two failed `LoadState`s are equal when the error `code` and `message` and the previous values are equal; before, the error was compared by identity
+- `isRetryable` is also true for `server_error_500` to `server_error_599`
+
 ## [3.5.0] - 2026-12-25
 
 ### Added
@@ -187,7 +202,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - CI coverage step added: `flutter test --coverage` + lcov line coverage summary written to `GITHUB_STEP_SUMMARY`
 - README rewritten to Syzygy engineering standard
 
-[Unreleased]: https://github.com/Syzygy-Hub/syzygy-foundation-flutter/compare/3.5.0...HEAD
+[Unreleased]: https://github.com/Syzygy-Hub/syzygy-foundation-flutter/compare/3.5.7...HEAD
+[3.5.7]: https://github.com/Syzygy-Hub/syzygy-foundation-flutter/compare/3.5.0...3.5.7
 [3.5.0]: https://github.com/Syzygy-Hub/syzygy-foundation-flutter/compare/3.0.0...3.5.0
 [3.0.0]: https://github.com/Syzygy-Hub/syzygy-foundation-flutter/compare/2.0.0...3.0.0
 [2.0.0]: https://github.com/Syzygy-Hub/syzygy-foundation-flutter/compare/1.2.0...2.0.0
